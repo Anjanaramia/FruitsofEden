@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruits of Eden · The Bounty of the Land</title>
+  <meta name="description" content="Fresh tree-ripened fruit from our backyard orchard in Livermore, CA. Local pickup only." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #f7f1e3;
+      --cream-dark: #ede4cc;
+      --navy:       #1a2744;
+      --navy-mid:   #253460;
+      --gold:       #c8872a;
+      --gold-light: #e8a84a;
+      --orange:     #d4642a;
+      --orange-soft:#f0a060;
+      --green:      #4a6741;
+      --green-light:#6b8f5e;
+      --text:       #1a1a14;
+      --text-muted: #6b6250;
+      --border:     #d9ccb0;
+      --white:      #fffdf7;
+      --radius:     14px;
+      --radius-sm:  8px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Lato', sans-serif; background: var(--cream); color: var(--text); line-height: 1.65; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,241,227,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.7rem 2rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .nav-logo { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+    .nav-brand-text { line-height: 1.1; }
+    .nav-brand-text strong { display: block; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--navy); }
+    .nav-brand-text span { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; font-weight: 700; letter-spacing: 0.5px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-wa { background: #25D366; color: white; padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
+
+    /* HERO */
+    .hero { background: var(--navy); padding: 5rem 2rem 4rem; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 20% 100%, rgba(200,135,42,0.18) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 0%, rgba(212,100,42,0.14) 0%, transparent 55%);
+    }
+    .hero-inner { position: relative; max-width: 700px; margin: 0 auto; }
+    .hero-logo-wrap {
+      display: inline-block; border-radius: 50%; padding: 6px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      margin-bottom: 1.75rem;
+      box-shadow: 0 0 40px rgba(200,135,42,0.35);
+    }
+    .hero-logo { width: 160px; height: 160px; border-radius: 50%; display: block; object-fit: cover; }
+    .hero-tag {
+      display: inline-block; background: rgba(200,135,42,0.2); color: var(--gold-light);
+      font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700;
+      padding: 5px 18px; border-radius: 20px; border: 1px solid rgba(200,135,42,0.35); margin-bottom: 1.25rem;
+    }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(38px, 6vw, 64px); color: var(--cream); line-height: 1.05; margin-bottom: 0.5rem; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub { font-family: 'EB Garamond', serif; font-size: 18px; color: rgba(247,241,227,0.65); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero p { color: rgba(247,241,227,0.72); font-size: 15px; font-weight: 300; margin-bottom: 2.25rem; max-width: 440px; margin-left: auto; margin-right: auto; }
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--navy); padding: 13px 26px; border-radius: 30px; font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-ghost { background: transparent; color: var(--cream); border: 1.5px solid rgba(247,241,227,0.4); padding: 13px 26px; border-radius: 30px; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .btn-ghost:hover { border-color: rgba(247,241,227,0.7); }
+
+    /* FRUIT MARQUEE BANNER */
+    .marquee-wrap { background: var(--gold); overflow: hidden; padding: 10px 0; white-space: nowrap; }
+    .marquee-track { display: inline-block; animation: marquee 22s linear infinite; }
+    .marquee-track span { font-size: 14px; font-weight: 700; color: var(--navy); letter-spacing: 1px; padding: 0 1.5rem; }
+    .marquee-track span::after { content: '·'; margin-left: 1.5rem; color: var(--navy); opacity: 0.5; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* SECTION */
+    .section { max-width: 980px; margin: 0 auto; padding: 3.5rem 2rem; }
+    .section-label { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; color: var(--gold); margin-bottom: 0.4rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--navy); margin-bottom: 0.4rem; }
+    .section-sub { font-size: 15px; color: var(--text-muted); margin-bottom: 2rem; }
+
+    /* FRUIT GRID */
+    .fruit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
+    .fruit-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem 1rem;
+      text-align: center; transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .fruit-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(26,39,68,0.10); }
+    .fruit-emoji { font-size: 44px; margin-bottom: 10px; display: block; }
+    .fruit-name { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 15px; margin-bottom: 4px; color: var(--navy); line-height: 1.2; }
+    .fruit-price { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+    .badge-high  { background: #eaf3de; color: #3B6D11; }
+    .badge-low   { background: #fdf0dc; color: #854F0B; }
+    .badge-out   { background: #fdeaea; color: #A32D2D; }
+    .badge-soon  { background: #e8edf8; color: #253460; }
+
+    /* SEASON GUIDE */
+    .season-note {
+      margin-top: 1.75rem;
+      background: var(--white); border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 1rem 1.25rem;
+      font-size: 13px; color: var(--text-muted); line-height: 1.7;
+    }
+    .season-note strong { color: var(--navy); }
+
+    /* WA STRIP */
+    .wa-strip { background: linear-gradient(135deg, #064e45 0%, #0d7a6d 100%); padding: 3.5rem 2rem; }
+    .wa-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+    .wa-icon { font-size: 60px; flex-shrink: 0; }
+    .wa-text { flex: 1; min-width: 220px; }
+    .wa-text h2 { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 0.4rem; }
+    .wa-text p { color: rgba(255,255,255,0.72); font-size: 14px; max-width: 420px; }
+    .wa-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.1rem; }
+    .btn-wa-solid { background: #25D366; color: white; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .btn-wa-outline { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.5); padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    /* PAYMENT */
+    .pay-bg { background: var(--cream-dark); }
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 1rem; }
+    .pay-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.6rem; }
+    .pay-card.featured { border: 2px solid var(--gold); }
+    .pay-badge { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #854F0B; background: #fdf0dc; padding: 3px 10px; border-radius: 4px; display: inline-block; margin-bottom: 12px; }
+    .pay-icon { font-size: 34px; margin-bottom: 10px; display: block; }
+    .pay-name { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 20px; margin-bottom: 6px; color: var(--navy); }
+    .pay-desc { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+    .pay-handle { font-size: 13px; color: var(--gold); margin-top: 10px; font-weight: 700; }
+    .pay-note { background: #fdf8ee; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 0.9rem 1.2rem; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ORDER */
+    .order-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 2.25rem; max-width: 580px; }
+    .order-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--navy); margin-bottom: 1.25rem; }
+    .form-row { display: flex; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+    .form-row input, .form-row select, .form-row textarea {
+      flex: 1; min-width: 140px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 14px; font-family: 'Lato', sans-serif;
+      background: var(--cream); color: var(--text); transition: border-color 0.2s;
+    }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus { outline: none; border-color: var(--gold); }
+    .form-row textarea { width: 100%; resize: vertical; min-height: 80px; }
+    .btn-submit { width: 100%; background: var(--navy); color: var(--cream); border: none; padding: 14px; border-radius: var(--radius-sm); font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Lato', sans-serif; margin-top: 6px; display: block; text-align: center; text-decoration: none; transition: background 0.2s; }
+    .btn-submit:hover { background: var(--navy-mid); }
+    .form-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; text-align: center; }
+
+    /* FOOTER */
+    footer { background: var(--navy); padding: 3rem 2rem 2rem; text-align: center; }
+    .footer-logo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 1rem; opacity: 0.9; }
+    footer h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--cream); margin-bottom: 0.25rem; }
+    .footer-tagline { font-family: 'EB Garamond', serif; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; list-style: none; margin: 1.25rem 0; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: rgba(247,241,227,0.5); text-decoration: none; }
+    .footer-links a:hover { color: var(--gold); }
+    footer p { font-size: 13px; color: rgba(247,241,227,0.5); margin-top: 4px; }
+    .footer-copy { font-size: 11px; color: rgba(247,241,227,0.25); margin-top: 1.5rem; }
+
+    hr { border: none; border-top: 1px solid var(--border); }
+
+    @media (max-width: 620px) {
+      .nav-links { display: none; }
+      .hero { padding: 3.5rem 1rem 3rem; }
+      .hero-logo { width: 120px; height: 120px; }
+      .wa-inner { flex-direction: column; text-align: center; }
+      .wa-btns { justify-content: center; }
+      .section { padding: 2.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <img src="logo.png" alt="Fruits of Eden logo" class="nav-logo" />
+    <div class="nav-brand-text">
+      <strong>Fruits of Eden</strong>
+      <span>The Bounty of the Land</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#availability">Availability</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#pay">Payment</a></li>
+  </ul>
+  <!-- EDIT: replace YOUR_PHONE e.g. 14155550000 -->
+  <a href="https://wa.me/YOUR_PHONE?text=Hi+Fruits+of+Eden!+I'd+love+fruit+updates+🍑" class="nav-wa">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+    WhatsApp Us
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo-wrap">
+      <img src="logo.png" alt="Fruits of Eden" class="hero-logo" />
+    </div>
+    <div class="hero-tag">🌳 Livermore, California</div>
+    <h1>Fruits of <em>Eden</em></h1>
+    <div class="hero-sub">The Bounty of the Land</div>
+    <p>Apricots, figs, avocados, pomegranates, plums, nectarines — tree-ripened and picked at peak sweetness from our Livermore backyard orchard. Local pickup, neighbors welcome.</p>
+    <div class="hero-btns">
+      <!-- EDIT: replace YOUR_PHONE -->
+      <a href="https://wa.me/YOUR_PHONE?text=Hi!+Please+add+me+to+Fruits+of+Eden+updates+🍑" class="btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347"/></svg>
+        Join WhatsApp Updates
+      </a>
+      <a href="#availability" class="btn-ghost">See What's In Season →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCROLLING FRUIT MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Apricots</span><span>Figs</span><span>Avocados</span><span>Pomegranates</span>
+    <span>Yellow Plums</span><span>Red Plums</span><span>Nectarines</span>
+    <span>Apricots</span><span>Figs</span><span>Avocados</span><span>Pomegranates</span>
+    <span>Yellow Plums</span><span>Red Plums</span><span>Nectarines</span>
+  </div>
+</div>
+
+<!-- AVAILABILITY -->
+<div id="availability">
+  <div class="section">
+    <div class="section-label">Updated regularly</div>
+    <div class="section-title">What's in season</div>
+    <div class="section-sub">Our orchard ripens in waves — join WhatsApp updates to be first to know when each fruit is ready.</div>
+
+    <!--
+      EDIT GUIDE — Badge classes:
+        badge-high = "Plenty available"
+        badge-low  = "Going fast"
+        badge-out  = "Out of season"
+        badge-soon = "Coming soon"
+      Update price, quantity notes, and badge as stock changes.
+    -->
+    <div class="fruit-grid">
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍑</span>
+        <div class="fruit-name">Apricots</div>
+        <div class="fruit-price">Per lb · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🫐</span>
+        <div class="fruit-name">Figs</div>
+        <div class="fruit-price">Per lb · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🥑</span>
+        <div class="fruit-name">Avocados</div>
+        <div class="fruit-price">Each · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍎</span>
+        <div class="fruit-name">Pomegranates</div>
+        <div class="fruit-price">Each · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🟡</span>
+        <div class="fruit-name">Yellow Plums</div>
+        <div class="fruit-price">Per lb · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🔴</span>
+        <div class="fruit-name">Red Plums</div>
+        <div class="fruit-price">Per lb · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+      <div class="fruit-card">
+        <span class="fruit-emoji">🍊</span>
+        <div class="fruit-name">Nectarines</div>
+        <div class="fruit-price">Per lb · $PRICE</div>
+        <span class="badge badge-soon">Coming soon</span>
+      </div>
+
+    </div>
+
+    <div class="season-note">
+      <strong>Livermore harvest seasons (inland heat means earlier ripening):</strong> Apricots &amp; Yellow Plums ripen late May–June · Nectarines &amp; Red Plums June–July · Figs July–September · Pomegranates September–October · Avocados year-round depending on variety.
+      Join our WhatsApp group and we'll message you the moment anything is ready to pick.
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- WHATSAPP STRIP -->
+<div class="wa-strip">
+  <div class="wa-inner">
+    <div class="wa-icon" aria-hidden="true">📲</div>
+    <div class="wa-text">
+      <h2>Never miss a harvest</h2>
+      <p>We announce new fruit the moment it's picked. Join our WhatsApp group or message us directly — low-key, no spam, just fruit news when it's ready.</p>
+      <div class="wa-btns">
+        <!-- EDIT: replace YOUR_PHONE and YOUR_GROUP_LINK -->
+        <a href="https://wa.me/YOUR_PHONE?text=Hi+Fruits+of+Eden!+Please+add+me+to+fruit+updates+🍑" class="btn-wa-solid">Message Us Directly</a>
+        <a href="https://chat.whatsapp.com/YOUR_GROUP_LINK" class="btn-wa-outline">Join the Group</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT -->
+<div id="pay" class="pay-bg">
+  <div class="section">
+    <div class="section-label">How to pay</div>
+    <div class="section-title">Simple, neighborly payments</div>
+    <div class="section-sub">Two options — both free, both instant. No cards, no apps you don't already have.</div>
+    <div class="pay-grid">
+      <div class="pay-card featured">
+        <div class="pay-badge">⭐ Preferred</div>
+        <span class="pay-icon">💸</span>
+        <div class="pay-name">Zelle</div>
+        <div class="pay-desc">Instant, free bank transfer. Already built into most US banking apps. No extra sign-ups, no fees, no automatic IRS reporting for small personal sales like ours.</div>
+        <!-- EDIT: replace with your Zelle email or phone -->
+        <div class="pay-handle">Send to: your@email.com</div>
+      </div>
+      <div class="pay-card">
+        <span class="pay-icon">💵</span>
+        <div class="pay-name">Cash</div>
+        <div class="pay-desc">Always welcome at pickup. Nothing simpler than a handshake and a bill. Exact change appreciated but not required.</div>
+      </div>
+    </div>
+    <div class="pay-note">
+      We don't accept PayPal, Venmo, or cards — keeping it simple lets us keep prices fair and pass the savings on to you.
+    </div>
+  </div>
+</div>
+
+<hr />
+
+<!-- ORDER -->
+<div id="order">
+  <div class="section">
+    <div class="section-label">Reserve your fruit</div>
+    <div class="section-title">Place an order</div>
+    <div class="section-sub">Fill this out and we'll confirm via WhatsApp. No payment until pickup.</div>
+    <div class="order-card">
+      <h3>🌿 What would you like?</h3>
+      <div class="form-row">
+        <input type="text" placeholder="Your name" />
+        <input type="tel" placeholder="WhatsApp number" />
+      </div>
+      <div class="form-row">
+        <!-- EDIT: keep in sync with your availability above -->
+        <select>
+          <option value="">Select fruit...</option>
+          <option>Apricots</option>
+          <option>Figs</option>
+          <option>Avocados</option>
+          <option>Pomegranates</option>
+          <option>Yellow Plums</option>
+          <option>Red Plums</option>
+          <option>Nectarines</option>
+          <option>Mixed selection</option>
+        </select>
+        <input type="number" placeholder="Qty / lbs" min="1" style="max-width:100px" />
+      </div>
+      <div class="form-row">
+        <textarea placeholder="Any notes? Preferred pickup day, time, or anything else..."></textarea>
+      </div>
+      <!-- EDIT: replace YOUR_PHONE -->
+      <a href="https://wa.me/YOUR_PHONE?text=Hi+Fruits+of+Eden!+I'd+like+to+place+an+order+🍑" class="btn-submit">
+        Send Reservation via WhatsApp 🌿
+      </a>
+      <p class="form-note">We'll confirm availability and arrange pickup over WhatsApp — usually within a few hours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="logo.png" alt="Fruits of Eden" class="footer-logo" />
+  <h3>Fruits of Eden</h3>
+  <div class="footer-tagline">The Bounty of the Land</div>
+  <ul class="footer-links">
+    <li><a href="#availability">Availability</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#pay">Payment</a></li>
+    <!-- EDIT: replace YOUR_PHONE -->
+    <li><a href="https://wa.me/YOUR_PHONE">WhatsApp</a></li>
+  </ul>
+  <p>Livermore, California · Local pickup only</p>
+  <p>Apricots · Figs · Avocados · Pomegranates · Yellow Plums · Red Plums · Nectarines</p>
+  <p>Cash &amp; Zelle only · No delivery · Naturally grown, tree-ripened</p>
+  <p class="footer-copy">© 2025 Fruits of Eden — All rights reserved</p>
+</footer>
+
+</body>
+</html>
